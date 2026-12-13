@@ -80,7 +80,7 @@ with st.expander("So funktioniert Kaplan–Meier bei Ausverkauf", expanded=True)
     st.markdown(
         """
 1. **Genau oder mindestens.** Bleibt Bestand übrig, ist der Verkauf die Nachfrage (**genau beobachtet**). Gleicht der Verkauf dem Bestand, war die Nachfrage **mindestens** so groß (**ausverkauft**, zensiert); Gleichstand zählt als ausverkauft.
-2. **Im Risiko.** Bei einem genau beobachteten Wert $x$ stehen alle Perioden **im Risiko**, deren Wert $\\ge x$ ist, auch die ausverkauften mit Bestand $\\ge x$: Sie haben gezeigt, dass ihre Nachfrage mindestens $x$ war.
+2. **Im Risiko.** Bei einem genau beobachteten Wert $x$ stehen alle Perioden, deren Wert $\\ge x$ ist, **im Risiko** (sie bilden die Risikomenge, englisch risk set), auch die ausverkauften mit Bestand $\\ge x$: Sie haben gezeigt, dass ihre Nachfrage mindestens $x$ war.
 3. **Kurve.** $S(x)$ sinkt bei jedem genau beobachteten Wert um den Anteil $d/n$ der Perioden im Risiko; ausverkaufte Werte lassen $S$ stehen und verkleinern nur die Risikomenge.
 4. **Quantil.** Das Quantil $\\tau$ ist der kleinste genau beobachtete Wert mit $S \\le 1 - \\tau$. Fällt die Kurve nie so tief, ist es **nicht schätzbar**. Der naheliegende Rückfall (größter Wert) ist eine einfache Regel, keine Empfehlung.
 5. **Zensiertes Lognormal.** Alternativ legt man eine Form fest (Lognormal) und passt sie per Maximum Likelihood an: Ein genau beobachteter Wert geht mit seiner Dichte ein, ein Ausverkauf nur mit der Wahrscheinlichkeit, mindestens so groß zu sein.
@@ -292,7 +292,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $D_i,\ B_i,\ V_i$ | Nachfrage, Bestand und Verkauf der Periode $i$; $V_i = \min(D_i, B_i)$ |
 | $\delta_i$ | $1$, wenn die Nachfrage genau bekannt ist (Verkauf unter dem Bestand), $0$ bei Ausverkauf (Nachfrage mindestens so groß wie der Bestand) |
 | $x_{(1)}, \dots, x_{(K)}$ | die verschiedenen genau beobachteten Werte, aufsteigend sortiert |
-| $n_k,\ d_k$ | Zahl der Perioden im Risiko bei $x_{(k)}$ (alle mit $V_i \ge x_{(k)}$) und Zahl der genau beobachteten bei $x_{(k)}$ |
+| $n_k,\ d_k$ | Zahl der Perioden in der Risikomenge bei $x_{(k)}$ (alle mit $V_i \ge x_{(k)}$) und Zahl der genau beobachteten bei $x_{(k)}$ |
 | $\hat S(x)$ | Kaplan–Meier-Schätzer der Überlebensfunktion $P(D > x)$ |
 | $\tau$ | Quantil der Bestellregel, $\tau = b/(b + h)$ |
 | $b,\ h$ | Kosten je fehlendes und je überschüssiges Stück |
