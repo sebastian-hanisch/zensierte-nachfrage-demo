@@ -29,7 +29,7 @@ scipy_integrate = pytest.importorskip("scipy.integrate")
 
 
 def redistribute_survival(values, exact):
-    """Umverteilung nach rechts (Verfahren nach Efron, Selbstkonsistenz; Quelle aus dem Gedächtnis genannt, nicht eingesehen): jede Periode hat zunächst die Masse 1/n. Der Reihe nach (aufsteigender Wert, bei gleichem Wert zuerst die genauen) gibt eine ausverkaufte
+    """Umverteilung nach rechts (Verfahren nach Efron 1967, Selbstkonsistenz; zitiert nach L. Tian, STAT331 Unit 3): jede Periode hat zunächst die Masse 1/n. Der Reihe nach (aufsteigender Wert, bei gleichem Wert zuerst die genauen) gibt eine ausverkaufte
     Periode ihre Masse zu gleichen Teilen an alle **späteren** Perioden der Reihenfolge weiter (hat sie keine, bleibt die Masse bei ihr). S(x) = 1 − Summe der Massen der genauen Werte ≤ x.
     Gibt {genauer Wert: S(Wert)} in exakten Brüchen zurück."""
     n = len(values)

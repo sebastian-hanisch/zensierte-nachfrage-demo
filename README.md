@@ -187,7 +187,7 @@ Das Quantil 0,5 ist **9** (der kleinste genaue Wert mit $S \le 1/2$). Das Quanti
 - **Die Testperioden** (Experiment 3) sind eine Messung in einer Welt; ihr Preis, der Überschuss, steht nicht in den Mehrkosten. Die Aussage „Schon 5 % Testperioden machen das Quantil in 97 % der Läufe schätzbar“ gilt für diese Welt ($\tau$ = 0,9, Bestand 100, Median 300 in den Testperioden).
 - **Ein Verkauf von 0 gibt es nicht.** Die Eingabeprüfung des Kerns verlangt Werte über 0; Perioden ohne Verkauf gehören nicht in diese Rechnung (die Handtabelle verlangt Verkauf von mindestens 1).
 - **Nur am Rechner geprüft** (Seitenaufruf im Browser, Regler über AppTest), nicht auf Mobilgeräten; Plotly-Diagramme nur angesehen, nicht mit Mausklicks durchgespielt.
-- **Literatur:** Kaplan und Meier (1958) ist aus dem Gedächtnis genannt, das Original ist nicht eingesehen; das Verfahren der Umverteilung nach rechts (Efron) ist als Orakel verwendet, seine Quelle nicht eingesehen. Es wird keine Aussage der Literatur wiedergegeben.
+- **Literatur:** Der Schätzer von Kaplan und Meier (1958) und die Umverteilung der Masse nach rechts (Efron 1967, hier als Orakel verwendet) sind nach L. Tian, *STAT331, Unit 3* (Vorlesungsskript, Stanford) zitiert, der Produktschätzer auch nach G. Rodríguez, *Non-Parametric Estimation in Survival Models* (2005), die Likelihood bei Zensierung nach G. Rodríguez, *Survival Models*, Kapitel 7.
 
 ## Annahmen, Grenzen und bekannte Probleme
 

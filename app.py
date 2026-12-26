@@ -270,7 +270,7 @@ st.markdown(
 |---|---|
 | **Bestand unabhängig von der Nachfrage** | Nicht gemessen: Die Welt dieser Demo zieht Bestand und Nachfrage getrennt. Hängt der Bestand an einer Prognose der Nachfrage, ist die Zensierung informativ, und Kaplan–Meier kann verzerrt sein; Richtung und Größe hängen am Mechanismus (Demo „Informatives Zensieren“ der Linie, [informatives-zensieren-demo](https://github.com/sebastian-hanisch/informatives-zensieren-demo)). |
 | **Nachfrage unabhängig und gleich verteilt** | Nicht gemessen: Saison, Trend und Aktionen sind nicht erzeugt; die Zahlen sagen darüber nichts. |
-| **Ausverkauf ist erkennbar, entgangene Nachfrage kommt nicht wieder** | Nicht gemessen: Kommt entgangene Nachfrage später als Nachbestellung, ist sie nicht zensiert, sondern verschoben; ein Ausverkauf kurz vor Ladenschluss gilt hier als genau beobachtet, wenn Bestand übrig ist. |
+| **Ausverkauf ist erkennbar, entgangene Nachfrage kommt nicht wieder** | Nicht gemessen: Kommt entgangene Nachfrage später als Nachbestellung, ist sie nicht zensiert, sondern verschoben. |
 | **Form der Nachfrage (Lognormal)** | Gemessen (Experiment 4 und README): bei gamma-verteilter Nachfrage ist das zensierte Lognormal bei τ = 0,9 teurer als Kaplan–Meier mit Rückfall (10,6 % gegen 3,2 % Mehrkosten, Bestand 100, 500 Perioden, 1000 Läufe; das 3,3-Fache). |
 | **Genug Perioden im Risiko** | Gemessen (README): Mit 100 Perioden ist das Kaplan–Meier-Quantil 0,9 bei Bestand 100 in 42 % der Läufe schätzbar, mit 1000 Perioden in 70 %. |
 """
@@ -306,21 +306,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** *Gegeben:* je Periode $i$ der Bestand $B_i$ und der Verkauf $V_i = \min(D_i, B_i)$; die Nachfrage $D_i$ selbst ist nur zu sehen, wenn $V_i < B_i$. *Gesucht:* das Quantil $q_\tau = F_D^{-1}(\tau)$ der Nachfrage (die beste Bestellmenge) und die Mehrkosten einer geschätzten Bestellmenge.
-
-| Symbol | Bedeutung |
-|---|---|
-| $D_i,\ B_i,\ V_i$ | Nachfrage, Bestand und Verkauf der Periode $i$; $V_i = \min(D_i, B_i)$ |
-| $\delta_i$ | $1$, wenn die Nachfrage genau bekannt ist ($V_i < B_i$), $0$ bei Ausverkauf ($V_i = B_i$, Nachfrage $\ge B_i$) |
-| $x_{(1)} < \dots < x_{(K)}$ | die verschiedenen genau beobachteten Werte |
-| $n_k,\ d_k$ | Zahl der Perioden im Risiko bei $x_{(k)}$ (alle mit $V_i \ge x_{(k)}$) und Zahl der genau beobachteten bei $x_{(k)}$ |
-| $\hat S(x)$ | Kaplan–Meier-Schätzer der Überlebensfunktion $P(D > x)$ |
-| $\tau$ | Quantil der Bestellregel, $\tau = b/(b + h)$ |
-| $b,\ h$ | Kosten je fehlendes und je überschüssiges Stück |
-| $q_\tau,\ \hat q_\tau$ | wahres und geschätztes Quantil |
-| $\Phi,\ \varphi$ | Verteilungs- und Dichtefunktion der Standardnormalverteilung |
-| $\mu,\ \sigma$ | Parameter des Lognormals: $\ln D \sim \mathrm{N}(\mu, \sigma^2)$ |
-
 **Verkäufe als Nachfrage.** In jeder Periode gilt $V_i \le D_i$, also liegt jedes Quantil der Verkäufe höchstens beim Quantil der Nachfrage. Bei unabhängigem Bestand gilt $P(V > x) = P(D > x)\,P(B > x)$, die Verkäufe sind „kürzer“ als die Nachfrage, genau um den Faktor $P(B > x)$.
 
 **Kaplan–Meier.**
@@ -339,7 +324,7 @@ Mit $\lambda_i = \varphi(z_i)/\Phi(-z_i)$ lauten die Ableitungen (nach $\mu$ und
 
 $$C(q) = \tau\,\mathrm{E}[(D - q)^+] + (1 - \tau)\,\mathrm{E}[(q - D)^+], \qquad C'(q) = F_D(q) - \tau,$$
 
-also ist $q_\tau$ die beste Menge. Wegen $\mathrm{E}[(q - D)^+] = q - \mathrm{E}[D] + \mathrm{E}[(D - q)^+]$ genügt $\mathrm{E}[(D - q)^+]$. Für das Lognormal mit $\mathrm{E}[D] = e^{\mu + \sigma^2/2}$:
+wobei $F_D$ die Verteilungsfunktion der Nachfrage ist; also ist $q_\tau = F_D^{-1}(\tau)$ die beste Menge. Wegen $\mathrm{E}[(q - D)^+] = q - \mathrm{E}[D] + \mathrm{E}[(D - q)^+]$ genügt $\mathrm{E}[(D - q)^+]$. Für das Lognormal mit $\mathrm{E}[D] = e^{\mu + \sigma^2/2}$:
 
 $$\mathrm{E}[(D - q)^+] = e^{\mu + \sigma^2/2}\,\Phi\!\Big(\frac{\mu + \sigma^2 - \ln q}{\sigma}\Big) - q\,\Phi\!\Big(\frac{\mu - \ln q}{\sigma}\Big),$$
 
@@ -353,7 +338,7 @@ Die **Mehrkosten** einer geschätzten Menge $\hat q$ sind $C(\hat q)/C(q_\tau) -
 
 **Voraussetzungen und Konvention.** Bestand unabhängig von der Nachfrage; Risikomenge $\{ i : V_i \ge x_{(k)} \}$, bei gleichem Wert zählt das genaue Ereignis vor dem ausverkauften; Gleichstand $V_i = B_i$ gilt als ausverkauft.
 
-**Literatur.** E. L. Kaplan und P. Meier (1958), Nonparametric Estimation from Incomplete Observations, Journal of the American Statistical Association 53, 457–481: aus dem Gedächtnis genannt, nicht eingesehen. Die Formeln oben sind gegen unabhängige Rechnungen geprüft (`tests/test_oracle_zensierte_nachfrage.py`).
+**Literatur.** Der Schätzer stammt von Kaplan und Meier (1958), hier zitiert nach L. Tian, *STAT331, Unit 3: Kaplan-Meier (KM) Estimator* (Vorlesungsskript, Stanford) und G. Rodríguez, *Non-Parametric Estimation in Survival Models* (Fassung von 2005); die Likelihood bei Zensierung nach G. Rodríguez, *Survival Models*, Kapitel 7. Die Formeln oben sind gegen unabhängige Rechnungen geprüft (`tests/test_oracle_zensierte_nachfrage.py`).
         """
     )
 
